@@ -1,0 +1,123 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Translate{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h2>🌐 Translate Text or Image</h2>
+        <p class="text-muted">Type your text or upload an image to translate instantly</p>
+    </div>
+
+    <div class="card shadow p-4">
+        <!-- Tabs for Text or Image -->
+        <ul class="nav nav-tabs mb-3" id="translatorTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="text-tab" data-bs-toggle="tab" data-bs-target="#textInput" type="button" role="tab">
+                    📝 Text Input
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="image-tab" data-bs-toggle="tab" data-bs-target="#imageInput" type="button" role="tab">
+                    🖼️ Image (OCR)
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="translatorTabContent">
+            <!-- TEXT INPUT TAB -->
+            <div class="tab-pane fade show active" id="textInput" role="tabpanel">
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="text">
+                    <div class="mb-3">
+                        <textarea class="form-control" name="text_to_translate" rows="4" placeholder="Enter text here..." required></textarea>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label>From:</label>
+                            <select name="source_lang" class="form-select">
+                                <option value="auto" selected>Auto Detect</option>
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="fr">French</option>
+                                <option value="es">Spanish</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label>To:</label>
+                            <select name="target_lang" class="form-select">
+                                <option value="hi">Hindi</option>
+                                <option value="en">English</option>
+                                <option value="fr">French</option>
+                                <option value="es">Spanish</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Translate</button>
+                </form>
+
+                {% if translated_text %}
+                <div class="mt-4 p-3 border rounded bg-light">
+                    <h5>🈹 Translated Output:</h5>
+                    <p class="mb-0">{{ translated_text }}</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- IMAGE INPUT TAB -->
+            <div class="tab-pane fade" id="imageInput" role="tabpanel">
+                <form method="POST" enctype="multipart/form-data" action="">
+                    {% csrf_token %}
+                    <input type="hidden" name="form_type" value="image">
+                    <div class="mb-3">
+                        <label class="form-label">Upload an Image (for OCR):</label>
+                        <input type="file" name="image" class="form-control" accept="image/*" required>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label>From:</label>
+                            <select name="source_lang" class="form-select">
+                                <option value="auto" selected>Auto Detect</option>
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="fr">French</option>
+                                <option value="es">Spanish</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label>To:</label>
+                            <select name="target_lang" class="form-select">
+                                <option value="hi">Hindi</option>
+                                <option value="en">English</option>
+                                <option value="fr">French</option>
+                                <option value="es">Spanish</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Extract & Translate</button>
+                </form>
+
+                {% if ocr_text %}
+                <div class="mt-4 p-3 border rounded bg-light">
+                    <h5>🖋️ Extracted Text:</h5>
+                    <p>{{ ocr_text }}</p>
+                </div>
+                {% endif %}
+
+                {% if translated_text %}
+                <div class="mt-4 p-3 border rounded bg-light">
+                    <h5>🈹 Translated Output:</h5>
+                    <p class="mb-0">{{ translated_text }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
